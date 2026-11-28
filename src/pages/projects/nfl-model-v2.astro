@@ -50,7 +50,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           Part of the fun of following football for me is looking at a matchup before kickoff and wondering how close it’ll be. With my <a href={`${base}/projects/nfl-model`} class="text-blue-700 dark:text-blue-300 underline underline-offset-4">original NFL model</a>, a last-second win and a blowout both counted as one correct pick. I built V2 to see how much the teams’ recent performances could tell me about the gap between them.
         </p>
         <p class="leading-relaxed">
-          I started with Elo, a rating that updates after each game. V2 uses Elo alone in Week 1, when teams have no current-season results. From Week 2 on, a neural network adjusts the Elo margin based on how each team has played that season and how much rest it has had.
+          I started with Elo, a rating that updates after each game. V2 uses Elo alone in Week 1, when teams have no current-season results. Those forecasts picked 21 of 32 winners (65.6%) in 2023 and 2024. From Week 2 on, a neural network adjusts the Elo margin using each team’s game history and days of rest.
         </p>
       </section>
 
@@ -60,10 +60,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           The sportsbook spread is a natural benchmark because it gives a pregame margin in points, just like V2. In the 2023 opener, Kansas City was favored by 4 points. Detroit won by 1, so the spread was 5 points off.
         </p>
         <p class="leading-relaxed">
-          I compared each model forecast and the closing spread with the final margin across the same 544 regular-season games in 2023 and 2024. For each season, I trained V2 on earlier years and used only information available before kickoff. The closing spreads come from <a href="https://github.com/nflverse/nfldata/blob/master/data/games.csv" class="text-blue-700 dark:text-blue-300 underline underline-offset-4">nflverse’s game data</a>.
-        </p>
-        <p class="leading-relaxed">
-          V2’s Week 1 Elo forecasts picked 21 of 32 winners (65.6%). The Elo-only baseline below uses Elo for every game across both seasons.
+          I compared V2 and the closing spread with the final margin across the same 544 regular-season games in 2023 and 2024. For each season, I trained V2 on earlier years and used only information available before kickoff. The closing spreads come from <a href="https://github.com/nflverse/nfldata/blob/master/data/games.csv" class="text-blue-700 dark:text-blue-300 underline underline-offset-4">nflverse’s game data</a>.
         </p>
 
         <table class="w-full text-left text-sm sm:text-base">
@@ -86,17 +83,34 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
               <td class="p-2 sm:p-3 text-right">10.30</td>
               <td class="p-2 sm:p-3 text-right">63.60%</td>
             </tr>
-            <tr class="border-b border-gray-200 dark:border-gray-700">
-              <th scope="row" class="p-2 sm:p-3 font-medium">Elo only (all weeks)</th>
-              <td class="p-2 sm:p-3 text-right">10.33</td>
-              <td class="p-2 sm:p-3 text-right">63.79%</td>
-            </tr>
           </tbody>
         </table>
 
         <p class="leading-relaxed">
-          The spread came closest to the final margin, missing by 9.76 points per game on average. V2 was 0.54 points farther off. Adding team game history shaved just 0.03 points off Elo’s average error. The spread gives me a clear benchmark for the next version.
+          The closing spread came about half a point closer to the final margin on average. That gives me a concrete target for the next version.
         </p>
+      </section>
+
+      <section class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 sm:p-12 space-y-6">
+        <h2 class="text-2xl sm:text-3xl font-extrabold">How margin error changed over the season</h2>
+
+        <figure class="mx-auto max-w-[831px] space-y-3">
+          <a href={`${base}/nfl-model-v2/weekly-margin-error.png`} target="_blank" rel="noopener noreferrer" class="block rounded-lg" aria-label="Open the weekly margin error chart at full size">
+            <img src={`${base}/nfl-model-v2/weekly-margin-error.png`} width="831" height="441" alt="V2’s average margin error varied from roughly 8 to 14 points by week, peaking in Week 3." loading="lazy" class="block h-auto w-full rounded-lg" />
+          </a>
+          <figcaption class="text-sm leading-relaxed text-gray-700 dark:text-gray-300">
+            Each point averages that week’s games across the two seasons, starting in Week 2 when the neural network begins adjusting forecasts.
+          </figcaption>
+        </figure>
+
+        <figure class="mx-auto max-w-[831px] space-y-3">
+          <a href={`${base}/nfl-model-v2/cumulative-margin-error.png`} target="_blank" rel="noopener noreferrer" class="block rounded-lg" aria-label="Open the cumulative margin error chart at full size">
+            <img src={`${base}/nfl-model-v2/cumulative-margin-error.png`} width="831" height="441" alt="V2’s running average margin error peaks at about 11.3 points in Week 4 and ends at 10.30 points in Week 18." loading="lazy" class="block h-auto w-full rounded-lg" />
+          </a>
+          <figcaption class="text-sm leading-relaxed text-gray-700 dark:text-gray-300">
+            The running average includes every game through the week shown, starting with the Week 1 Elo forecasts.
+          </figcaption>
+        </figure>
 
         <div class="border-t border-gray-200 dark:border-gray-700 pt-6 mt-8">
           <a href="https://github.com/lance-kluge/AdvancedNFLGamePrediction" target="_blank" rel="noopener noreferrer" class="inline-block rounded-lg bg-gradient-to-r from-blue-600 to-purple-600 px-5 py-3 font-bold text-white hover:shadow-lg transition-shadow">
