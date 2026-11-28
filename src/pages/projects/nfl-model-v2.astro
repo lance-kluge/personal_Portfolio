@@ -50,7 +50,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           Part of the fun of following football for me is looking at a matchup before kickoff and wondering how close it’ll be. With my <a href={`${base}/projects/nfl-model`} class="text-blue-700 dark:text-blue-300 underline underline-offset-4">original NFL model</a>, a last-second win and a blowout both counted as one correct pick. I built V2 to see how much the teams’ recent performances could tell me about the gap between them.
         </p>
         <p class="leading-relaxed">
-          I started with Elo, a rating that updates after each game. V2 uses Elo alone in Week 1, when teams have no current-season results. Those forecasts picked 21 of 32 winners (65.6%) in 2023 and 2024. From Week 2 on, a gated recurrent unit (GRU) reads each team’s game history in order. The model uses that history and days of rest to adjust the Elo margin.
+          I started with Elo, a rating that updates after each game. V2 uses Elo alone in Week 1, when teams have no current-season results. Those forecasts picked 21 of 32 winners (65.6%) in 2023 and 2024. From Week 2 on, a gated recurrent unit (GRU) reads each team’s game history in order and helps adjust the Elo margin.
+        </p>
+        <h3 class="pt-2 text-xl font-bold">What the model sees before kickoff</h3>
+        <p class="leading-relaxed">
+          Each completed game contributes 12 inputs, including yards gained and allowed per play, third-down and red-zone conversion rates, and how that game’s final margin compared with Elo’s forecast. The model also uses how many games each team has played that season and how many days it has had to rest.
         </p>
       </section>
 
