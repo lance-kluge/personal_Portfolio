@@ -50,7 +50,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           Part of the fun of following football for me is looking at a matchup before kickoff and wondering how close it’ll be. With my <a href={`${base}/projects/nfl-model`} class="text-blue-700 dark:text-blue-300 underline underline-offset-4">original NFL model</a>, a last-second win and a blowout both counted as one correct pick. I built V2 to see how much the teams’ recent performances could tell me about the gap between them.
         </p>
         <p class="leading-relaxed">
-          I started with Elo, a rating that updates after each game. V2 uses Elo alone in Week 1, when teams have no current-season results. Those forecasts picked 21 of 32 winners (65.6%) in 2023 and 2024. From Week 2 on, a neural network adjusts the Elo margin using each team’s game history and days of rest.
+          I started with Elo, a rating that updates after each game. V2 uses Elo alone in Week 1, when teams have no current-season results. Those forecasts picked 21 of 32 winners (65.6%) in 2023 and 2024. From Week 2 on, a gated recurrent unit (GRU) reads each team’s game history in order. The model uses that history and days of rest to adjust the Elo margin.
         </p>
       </section>
 
@@ -87,7 +87,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         </table>
 
         <p class="leading-relaxed">
-          The closing spread came about half a point closer to the final margin on average. That gives me a concrete target for the next version.
+          The closing spread came about half a point closer to the final margin on average. If I build a V3, I’d aim to close that gap.
         </p>
       </section>
 
