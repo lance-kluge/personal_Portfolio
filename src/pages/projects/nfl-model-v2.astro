@@ -50,7 +50,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           Part of the fun of following football for me is looking at a matchup before kickoff and wondering how close it’ll be. With my <a href={`${base}/projects/nfl-model`} class="text-blue-700 dark:text-blue-300 underline underline-offset-4">original NFL model</a>, a last-second win and a blowout both counted as one correct pick. I built V2 to see how much the teams’ recent performances could tell me about the gap between them.
         </p>
         <p class="leading-relaxed">
-          I started with Elo, a rating that updates after each game. Then I trained a neural network to adjust the margin based on how each team had played that season and how much rest it had. The model uses Elo alone in Week 1 while teams have a clean slate.
+          I started with Elo, a rating that updates after each game. V2 uses Elo alone in Week 1, when teams have no current-season results. From Week 2 on, a neural network adjusts the Elo margin based on how each team has played that season and how much rest it has had.
         </p>
       </section>
 
@@ -61,6 +61,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         </p>
         <p class="leading-relaxed">
           I compared each model forecast and the closing spread with the final margin across the same 544 regular-season games in 2023 and 2024. For each season, I trained V2 on earlier years and used only information available before kickoff. The closing spreads come from <a href="https://github.com/nflverse/nfldata/blob/master/data/games.csv" class="text-blue-700 dark:text-blue-300 underline underline-offset-4">nflverse’s game data</a>.
+        </p>
+        <p class="leading-relaxed">
+          V2’s Week 1 Elo forecasts picked 21 of 32 winners (65.6%). The Elo-only baseline below uses Elo for every game across both seasons.
         </p>
 
         <table class="w-full text-left text-sm sm:text-base">
@@ -84,7 +87,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
               <td class="p-2 sm:p-3 text-right">63.60%</td>
             </tr>
             <tr class="border-b border-gray-200 dark:border-gray-700">
-              <th scope="row" class="p-2 sm:p-3 font-medium">Elo only</th>
+              <th scope="row" class="p-2 sm:p-3 font-medium">Elo only (all weeks)</th>
               <td class="p-2 sm:p-3 text-right">10.33</td>
               <td class="p-2 sm:p-3 text-right">63.79%</td>
             </tr>
