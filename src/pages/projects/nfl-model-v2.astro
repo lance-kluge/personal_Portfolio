@@ -1,0 +1,160 @@
+---
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import '../../styles/global.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="How close can an NFL model get to the final score margin? Compare V2 with closing point spreads across 544 games from the 2023 and 2024 seasons." />
+    <title>NFL Game Prediction V2 | Lance Kluge</title>
+  </head>
+  <body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100">
+    <a href="#report" class="fixed -top-24 focus:top-4 left-4 z-50 rounded-lg bg-white px-4 py-3 text-gray-900">Skip to project report</a>
+    <Header />
+
+    <section class="py-12 bg-gradient-to-r from-blue-600 to-purple-600 text-white">
+      <div class="max-w-4xl mx-auto px-6">
+        <a href={`${base}/#projects`} class="inline-block mb-8 text-blue-100 hover:underline">All projects</a>
+        <p class="mb-3 text-sm font-bold tracking-widest uppercase">Python · Pandas · TensorFlow</p>
+        <h1 class="text-4xl sm:text-5xl font-extrabold">NFL Game Prediction V2</h1>
+        <p class="mt-4 max-w-2xl text-lg sm:text-xl leading-relaxed text-blue-50">
+          Forecasting who wins and by how many points.
+        </p>
+
+        <dl class="mt-8 grid grid-cols-3 gap-3 sm:gap-4 border-t border-white/25 pt-6">
+          <div>
+            <dt class="text-sm text-blue-100">Games forecast</dt>
+            <dd class="mt-1 text-xl sm:text-3xl font-extrabold">544</dd>
+          </div>
+          <div>
+            <dt class="text-sm text-blue-100">V2 avg. points off</dt>
+            <dd class="mt-1 text-xl sm:text-3xl font-extrabold">10.30</dd>
+          </div>
+          <div>
+            <dt class="text-sm text-blue-100">Spread avg. points off</dt>
+            <dd class="mt-1 text-xl sm:text-3xl font-extrabold">9.76</dd>
+          </div>
+        </dl>
+
+        <figure class="mt-8 space-y-3">
+          <figcaption id="project-overview" class="text-lg font-bold">Project overview</figcaption>
+          <video controls playsinline preload="metadata" width="1920" height="1200" aria-labelledby="project-overview" class="block h-auto w-full rounded-xl bg-black shadow-lg">
+            <source src={`${base}/nfl-model-v2/project-overview.mp4`} type="video/mp4" />
+            <a href={`${base}/nfl-model-v2/project-overview.mp4`} class="underline">Open the project overview video</a>
+          </video>
+        </figure>
+      </div>
+    </section>
+
+    <main id="report" class="max-w-5xl mx-auto px-4 sm:px-6 py-12 space-y-10 scroll-mt-40" tabindex="-1">
+      <section class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 sm:p-12 space-y-4">
+        <h2 class="text-2xl sm:text-3xl font-extrabold">From picking winners to predicting margins</h2>
+        <p class="leading-relaxed">
+          Part of the fun of following football for me is looking at a matchup before kickoff and wondering how close it’ll be. With my <a href={`${base}/projects/nfl-model`} class="text-blue-700 dark:text-blue-300 underline underline-offset-4">original NFL model</a>, a last-second win and a blowout both counted as one correct pick. I built V2 to see how much the teams’ recent performances could tell me about the gap between them.
+        </p>
+        <p class="leading-relaxed">
+          I started with Elo, a rating that updates after each game. V2 uses Elo alone in Week 1, when teams have no current-season results. Those forecasts picked 21 of 32 winners (65.6%) in 2023 and 2024. From Week 2 on, a gated recurrent unit (GRU) reads each team’s game history in order and helps adjust the Elo margin.
+        </p>
+        <h3 class="pt-2 text-xl font-bold">What the model sees before kickoff</h3>
+        <p class="leading-relaxed">
+          Each completed game contributes 12 inputs, including yards gained and allowed per play, third-down and red-zone conversion rates, and how that game’s final margin compared with Elo’s forecast. The model also uses how many games each team has played that season and how many days it has had to rest.
+        </p>
+        <figure class="mx-auto max-w-[831px] space-y-3">
+          <a href={`${base}/nfl-model-v2/keras-spread-model.png`} target="_blank" rel="noopener noreferrer" class="block rounded-lg">
+            <img src={`${base}/nfl-model-v2/keras-spread-model.png`} width="1920" height="1080" alt="How Keras predicts the spread. A shared GRU reads both teams’ games in order and skips empty slots marked −999. In Week 1, the prediction uses Elo alone." loading="lazy" class="block h-auto w-full rounded-lg" />
+            <span class="sr-only">Open the diagram at full size in a new tab.</span>
+          </a>
+          <figcaption class="text-sm leading-relaxed text-gray-700 dark:text-gray-300">
+            In this Week 3 example, Keras adds 2 points to Elo’s 3-point margin and predicts the home team will win by 5.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 sm:p-12 space-y-4">
+        <h2 class="text-2xl sm:text-3xl font-extrabold">How close was the spread?</h2>
+        <p class="leading-relaxed">
+          The sportsbook spread is a natural benchmark because it gives a pregame margin in points, just like V2. In the 2023 opener, Kansas City was favored by 4 points. Detroit won by 1, so the spread was 5 points off.
+        </p>
+        <p class="leading-relaxed">
+          I compared V2 and the closing spread with the final margin across the same 544 regular-season games in 2023 and 2024. For each season, I trained V2 on earlier years and used only information available before kickoff. The closing spreads come from <a href="https://github.com/nflverse/nfldata/blob/master/data/games.csv" class="text-blue-700 dark:text-blue-300 underline underline-offset-4">nflverse’s game data</a>.
+        </p>
+
+        <table class="w-full text-left text-sm sm:text-base">
+          <caption class="sr-only">Performance on the 2023–2024 regular seasons</caption>
+          <thead class="bg-blue-50 text-blue-900 dark:bg-blue-950 dark:text-blue-100">
+            <tr>
+              <th scope="col" class="p-2 sm:p-3">Forecast</th>
+              <th scope="col" class="p-2 sm:p-3 text-right">Average points off</th>
+              <th scope="col" class="p-2 sm:p-3 text-right">Winner accuracy</th>
+            </tr>
+          </thead>
+          <tbody class="tabular-nums">
+            <tr class="border-b border-gray-200 dark:border-gray-700">
+              <th scope="row" class="p-2 sm:p-3 font-medium">Closing spread</th>
+              <td class="p-2 sm:p-3 text-right">9.76</td>
+              <td class="p-2 sm:p-3 text-right">69.67%</td>
+            </tr>
+            <tr class="border-b border-gray-200 dark:border-gray-700">
+              <th scope="row" class="p-2 sm:p-3 font-medium">V2</th>
+              <td class="p-2 sm:p-3 text-right">10.30</td>
+              <td class="p-2 sm:p-3 text-right">63.60%</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p class="leading-relaxed">
+          The closing spread came about half a point closer to the final margin on average. If I build a V3, I’d aim to close that gap.
+        </p>
+        <p class="leading-relaxed">
+          Pregame injury reports could tell the model when a starting quarterback is ruled out. Weather forecasts could flag conditions like strong winds. I’d also train on more recent seasons and test whether those changes reduce margin error on games the model hasn’t seen.
+        </p>
+      </section>
+
+      <section class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 sm:p-12 space-y-6">
+        <h2 class="text-2xl sm:text-3xl font-extrabold">How margin error changed over the season</h2>
+
+        <figure class="mx-auto max-w-[831px] space-y-3">
+          <a href={`${base}/nfl-model-v2/weekly-margin-error.png`} target="_blank" rel="noopener noreferrer" class="block rounded-lg" aria-label="Open the weekly margin error chart at full size">
+            <img src={`${base}/nfl-model-v2/weekly-margin-error.png`} width="831" height="441" alt="V2’s average margin error varied from roughly 8 to 14 points by week, peaking in Week 3." loading="lazy" class="block h-auto w-full rounded-lg" />
+          </a>
+          <figcaption class="text-sm leading-relaxed text-gray-700 dark:text-gray-300">
+            Each point averages that week’s games across the two seasons, starting in Week 2 when the neural network begins adjusting forecasts.
+          </figcaption>
+        </figure>
+
+        <figure class="mx-auto max-w-[831px] space-y-3">
+          <a href={`${base}/nfl-model-v2/cumulative-margin-error.png`} target="_blank" rel="noopener noreferrer" class="block rounded-lg" aria-label="Open the cumulative margin error chart at full size">
+            <img src={`${base}/nfl-model-v2/cumulative-margin-error.png`} width="831" height="441" alt="V2’s running average margin error peaks at about 11.3 points in Week 4 and ends at 10.30 points in Week 18." loading="lazy" class="block h-auto w-full rounded-lg" />
+          </a>
+          <figcaption class="text-sm leading-relaxed text-gray-700 dark:text-gray-300">
+            The running average includes every game through the week shown, starting with the Week 1 Elo forecasts.
+          </figcaption>
+        </figure>
+
+        <div class="border-t border-gray-200 dark:border-gray-700 pt-6 mt-8">
+          <a href="https://github.com/lance-kluge/AdvancedNFLGamePrediction" target="_blank" rel="noopener noreferrer" class="inline-block rounded-lg bg-gradient-to-r from-blue-600 to-purple-600 px-5 py-3 font-bold text-white hover:shadow-lg transition-shadow">
+            View project code on GitHub
+          </a>
+        </div>
+      </section>
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  a:focus-visible {
+    outline: 3px solid #0891b2;
+    outline-offset: 5px;
+  }
+
+  @media (max-width: 540px) {
+    :global(header nav) { flex-wrap: wrap; justify-content: center; gap: 1.25rem; }
+    :global(header nav ul) { gap: 1rem; font-size: .875rem; }
+  }
+</style>
