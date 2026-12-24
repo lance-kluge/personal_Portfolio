@@ -1,0 +1,36 @@
+<svg viewBox="0 0 480 240" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="streets" width="121" height="94" patternUnits="userSpaceOnUse" patternTransform="rotate(-19)">
+      <rect width="121" height="94" fill="#e2e9cd"/>
+      <path fill="#cadcb3" d="M0 0h82v46H0z"/>
+      <path stroke="#fffbea" stroke-width="5" fill="none" d="M0 47h121M0 0v94h121M82 0v94"/>
+    </pattern>
+    <g id="wheel">
+      <circle r="19" fill="#183931"/><circle r="11" fill="#fff5dd"/><circle r="5" fill="#94a79d"/>
+    </g>
+    <g id="pin">
+      <ellipse rx="12" ry="4" cy="2" fill="#284a453b"/>
+      <path fill="#d85134" d="M0 2Q-23-20-23-32a23 23 0 1 1 46 0Q23-20 0 2"/>
+      <circle cy="-32" r="9" fill="#ffefce"/>
+    </g>
+  </defs>
+  <path fill="url(#streets)" d="M0 0h480v240H0z"/>
+  <path fill="none" stroke="#a5d2cd" stroke-width="26" d="M203-20C142 42 226 86 330 145S384 226 411 270"/>
+  <path stroke="#fffbeb" stroke-width="13" fill="none" d="M-20 57 120 96Q150 106 205 87L519-21M-20 246 490 71"/>
+  <path stroke="#3b7560" stroke-width="5" stroke-dasharray="7 11" stroke-linecap="round" fill="none" d="M76 159q-28-75 49-76c96 0 174 154 249 83q18-17 23-63"/>
+  <use href="#pin" x="75" y="162"/>
+  <use href="#pin" x="397" y="99"/>
+  <g transform="translate(130 79)">
+    <ellipse cx="111" cy="106" rx="119" ry="8" fill="#27473844"/>
+    <path stroke="#173d35" stroke-width="5" d="M42 20V9h82v11" fill="none"/>
+    <path d="M18 33q1-16 19-16h89q11 0 20 10l30 29 31 8q10 3 10 12v17H8V63Z" fill="#f8b638"/>
+    <path d="M8 75h209v19H8z" fill="#d87d21"/>
+    <path d="M27 54l5-23q1-5 7-5h24v28Zm44 0V26h39v28Zm47 0V26h10q5 0 10 5l23 23Z" fill="#21483e"/>
+    <path d="M30 40l8-13h16L34 54h-7zm44 14 21-27h12L86 54zm48-1 12-20 5 5-9 15" fill="#3d685b"/>
+    <path d="M5 84h214v11H5z" fill="#234339"/>
+    <path d="M8 59h8v14H8z" fill="#ac4232"/>
+    <path d="M201 67h14v9h-9z" fill="#fff5ce"/>
+    <path d="M76 62h10m36 0h10" stroke="#71461f" stroke-width="3" stroke-linecap="round"/>
+    <use href="#wheel" x="46" y="90"/><use href="#wheel" x="178" y="90"/>
+  </g>
+</svg>

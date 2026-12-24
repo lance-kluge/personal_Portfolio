@@ -1,0 +1,22 @@
+<svg viewBox="0 0 480 240" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="checks" width="56" height="56" patternUnits="userSpaceOnUse" patternTransform="skewX(-28)">
+      <path fill="#293739" d="M0 0h28v28H0zM28 28h28v28H28z"/>
+    </pattern>
+    <g id="tire">
+      <circle r="34" fill="#121a1d"/><circle r="28" fill="none" stroke="#eeb754" stroke-width="3"/>
+      <circle r="21" fill="#354145"/><circle r="15" fill="#1c2327"/><circle r="6" fill="#a0aaa4"/>
+    </g>
+  </defs>
+  <path fill="#1d2a2d" d="M0 0h480v240H0z"/>
+  <path fill="url(#checks)" d="M0 0h480v240H0z"/>
+  <path d="M0 65h133M10 82h84M333 166h147M0 151h58M0 178h452M291 90h156" stroke="#e95a39" stroke-width="2"/>
+  <path fill="#111d20" d="M48 151h364v12H48z"/>
+  <path fill="#e6462c" d="m61 119-9-33h46l6 32 48-18 36-27 12 1 11 40 57-5 13 9 84 20 57 9v11H62Z"/>
+  <path fill="#ff7349" d="m106 125 62-23 20-24 6 30-34 15 91-4 43 14h-94l-51 17h-36z"/>
+  <path fill="#263739" d="m144 151 67-15h63l-8 15z"/>
+  <path fill="#f9b842" d="M222 110a15 15 0 1 1 30 0z"/>
+  <path stroke="#101f21" stroke-width="5" fill="none" d="M240 102h13m-33-10h41l10 22"/>
+  <path fill="#fff1d8" d="m177 112 19-6-1 9-22 2zM52 87h45v6H52z"/>
+  <use href="#tire" x="109" y="141"/><use href="#tire" x="346" y="141"/>
+</svg>

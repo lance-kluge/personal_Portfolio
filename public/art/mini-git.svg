@@ -1,0 +1,19 @@
+<svg viewBox="0 0 480 240" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle r="2" cx="10" cy="10" fill="#cc9866"/>
+    </pattern>
+    <circle id="commit" r="14" fill="#fff9e6" stroke-width="7"/>
+  </defs>
+  <path fill="#f4cca1" d="M0 0h480v240H0z"/>
+  <path fill="url(#dots)" d="M0 0h480v240H0z"/>
+  <path d="M0 159h480" stroke="#164c40" stroke-width="8"/>
+  <path d="M132 159c68 0 27-84 94-84h70c66 0 30 84 97 84" stroke="#b24428" stroke-width="8" fill="none"/>
+  <g stroke="#164c40">
+    <use href="#commit" x="43" y="159"/><use href="#commit" x="132" y="159"/>
+    <use href="#commit" x="242" y="159"/><use href="#commit" x="393" y="159"/>
+  </g>
+  <g stroke="#b24428">
+    <use href="#commit" x="226" y="75"/><use href="#commit" x="296" y="75"/>
+  </g>
+</svg>

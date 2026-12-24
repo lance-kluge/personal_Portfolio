@@ -1,0 +1,89 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.260
+If a bank can only contact
+a thousand customers this week,
+
+00:00:03.260 --> 00:00:05.280
+how should it choose them when trying
+
+00:00:05.280 --> 00:00:08.400
+to get them to subscribe to a bank deposit?
+
+00:00:08.400 --> 00:00:10.220
+Which is kind of like a CD.
+
+00:00:10.220 --> 00:00:14.000
+My project explores whether or not
+machine learning can help
+
+00:00:14.000 --> 00:00:16.520
+by using data from
+previous marketing campaigns
+
+00:00:16.520 --> 00:00:19.350
+with features like age, the balance,
+
+00:00:19.350 --> 00:00:21.600
+whether or not they have loans.
+
+00:00:21.600 --> 00:00:24.190
+And so what I ended up doing
+
+00:00:24.190 --> 00:00:28.200
+is splitting out the data
+into a train and test set,
+
+00:00:28.200 --> 00:00:30.060
+then using cross-validation
+
+00:00:30.060 --> 00:00:32.960
+after some feature engineering
+like dropping duration,
+
+00:00:32.960 --> 00:00:36.480
+given we don't know a call's duration
+before we call the customer.
+
+00:00:36.480 --> 00:00:41.900
+And then using cross-validation
+with a random forest
+
+00:00:41.900 --> 00:00:44.950
+to train a model that ended up getting
+
+00:00:44.950 --> 00:00:47.440
+about 73.5% accuracy,
+
+00:00:47.440 --> 00:00:50.520
+which is a great step up
+from the about 50/50
+
+00:00:50.520 --> 00:00:53.520
+from the underlying dataset
+that we were given.
+
+00:00:53.520 --> 00:00:56.420
+And so what that means
+is our bank employees
+
+00:00:56.420 --> 00:00:59.920
+can reach out to people
+that are more likely to subscribe
+
+00:00:59.920 --> 00:01:02.400
+rather than wasting time.
+
+00:01:02.400 --> 00:01:05.320
+Although if we are going for raw volume,
+
+00:01:05.320 --> 00:01:07.690
+we do see that we miss a lot
+
+00:01:07.690 --> 00:01:11.040
+with our false negatives
+from our confusion matrix.
+
+00:01:11.040 --> 00:01:14.640
+So that's maybe something that we would
+want to tweak in the model going forward.
