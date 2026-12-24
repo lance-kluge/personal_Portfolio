@@ -1,102 +1,120 @@
 ---
-import Header from '../../components/Header.astro';
-import Footer from '../../components/Footer.astro';
-import "../../styles/global.css";
+import Project from "../../layouts/Project.astro";
 ---
 
-<html lang="en" class="scroll-smooth">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>NFL Game Predictive Model</title>
-  </head>
-
-  <body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100">
-    <!-- Header Component -->
-    <Header />
-
-    <section class="py-20 bg-gradient-to-r from-blue-600 to-purple-600 text-white text-center">
-      <div class="max-w-4xl mx-auto px-6">
-        <h1 class="text-4xl sm:text-5xl font-extrabold mb-4">
-          NFL Game Predictive Model
-        </h1>
-        <p class="text-lg sm:text-xl text-blue-100">
-          A machine learning model that forecasts NFL game outcomes using pre-game team statistics.
-        </p>
-      </div>
-    </section>
-
-    <!--rest of content section -->
-   <section class="py-16 max-w-5xl mx-auto space-y-12">
-
-  <!--overview section -->
-  <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-10 text-center space-y-4">
-    <h2 class="text-2xl font-bold mb-2">Overview</h2>
-    <p class="text-gray-700 dark:text-gray-300">
-      This is a machine learning model built using <strong>XGBoost</strong>, <strong>Pandas</strong>, and <strong>scikit-learn</strong> in Python Jupyter Notebooks.
-      It predicts NFL game winners based on pre-game team statistics with a final accuracy of ~65.5% on unseen seasons.
+<Project
+  title="NFL Game Predictive Model"
+  summary="I built this model to predict NFL game winners using pre-game team statistics. I tracked its picks during the 2025 NFL season, and it picked the winner correctly 65.5% of the time."
+  tools="Python · XGBoost · Pandas · scikit-learn"
+  repository="https://github.com/lance-kluge/NFLGameML"
+  shortcut={{ id: "model", label: "See how I built the model" }}
+  sections={{
+    overview: "Overview",
+    stats: "Rolling stats",
+    training: "Training vs testing data",
+    model: "Model development",
+    evaluation: "How I tested the model",
+  }}
+>
+  <section>
+    <h2 id="overview">Overview</h2>
+    <p>
+      I wanted to see if I could pick more winners than my model. I wrote about the idea in the{" "}
+      <a
+        href="https://github.com/lance-kluge/NFLGameML/blob/f90df25fb3e0912e3da249edd225d1790f9497cc/README.md#L176"
+        target="_blank"
+        rel="noopener noreferrer"
+      >project README</a>. Before I started tracking picks in 2025, I used games through 2024 to build and
+      test the model.
     </p>
-    <p class="text-gray-700 dark:text-gray-300">
-      Data is sourced from <a href="https://www.kaggle.com/datasets/cviaxmiwnptr/nfl-team-stats-20022019-espn" target = "_blank" class="text-teal-500 hover:underline">Kaggle NFL Team Stats (2002–2024)</a> and includes points, yards, turnovers, sacks, first downs, and more.
-      All stats were processed into <strong>rolling stats</strong> to only include information that would have been available before each game.
+    <p>
+      This is a machine learning model built using <strong>XGBoost</strong>, <strong>Pandas</strong>, and{" "}
+      <strong>scikit-learn</strong> in Python Jupyter Notebooks. It predicts NFL game winners based on
+      pre-game team statistics. I skipped Week 1 because neither team had played a game that season.
     </p>
-  </div>
-
-  <!--rolling stats -->
-  <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-10 text-center space-y-4">
-    <h2 class="text-2xl font-bold mb-2">Rolling Stats</h2>
-    <p class="text-gray-700 dark:text-gray-300">
-      Rolling stats are averages of a team’s performance up to the week prior to the game. This ensures predictions only use information available before the game:
+    <p>
+      Data is sourced from{" "}
+      <a
+        href="https://www.kaggle.com/datasets/cviaxmiwnptr/nfl-team-stats-20022019-espn"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Kaggle NFL Team Stats (2002–2024)
+      </a>{" "}
+      and includes points, yards, turnovers, sacks, first downs, and more. All stats were processed into{" "}
+      <strong>rolling stats</strong> to only include information that would have been available before each
+      game.
     </p>
-    <ul class="list-disc list-inside text-gray-700 dark:text-gray-300 space-y-1 inline-block text-left">
+  </section>
+  <section>
+    <h2 id="stats">Rolling Stats</h2>
+    <p>
+      Rolling stats are averages of a team’s performance up to the week prior to the game. This ensures
+      predictions only use information available before the game:
+    </p>
+    <ul>
       <li>Week 2 game → averages from Week 1</li>
       <li>Week 10 game → averages from Weeks 1–9</li>
     </ul>
-    <p class="text-gray-700 dark:text-gray-300 mt-2">
-      Rolling stats were created in the <code>rollingStatsCreation</code> notebook by assigning game IDs, splitting home/away teams, and applying rolling calculations.
+    <p>
+      Rolling stats were created in the <code>rollingStatsCreation</code> notebook by assigning game IDs,
+      splitting home/away teams, and applying rolling calculations.
     </p>
-  </div>
-
-  <!-- train and test -->
-  <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-10 text-center space-y-4">
-    <h2 class="text-2xl font-bold mb-2">Training vs Testing Data</h2>
-    <p class="text-gray-700 dark:text-gray-300">
-      The model was trained on seasons 2005–2022 and tested on 2023–2024 seasons to ensure it predicts games it has never seen. 
-      The 2005 cutoff was chosen because the game of football does change over time. 
-      This past decade or two has started to let passing attacks shine when compared to (relatively) more run focused offenses. 
-      The 2005 cutoff was chosen fairly arbitrarily but that was when the oldest QBs still in the league were drafted Aaron Rodgers so it felt fair.
+  </section>
+  <section>
+    <h2 id="training">Training vs Testing Data</h2>
+    <p>
+      I started with the 2005 season because the game has changed over time, especially the shift toward
+      passing. I chose that cutoff as a rough guide based on when veteran quarterbacks like Aaron Rodgers
+      entered the league.
     </p>
-  </div>
-
-  <!-- model iters -->
-  <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-10 text-center space-y-4">
-    <h2 class="text-2xl font-bold mb-2">Model Development</h2>
-    <ul class="list-disc list-inside text-gray-700 dark:text-gray-300 space-y-2 inline-block text-left">
-      <li><strong>Model 1:</strong> ~59% accuracy (baseline using 50+ columns)</li>
-      <li><strong>Model 2:</strong> ~62% accuracy (using difference columns for home vs away)</li>
-      <li><strong>Model 3:</strong> Selected 7 key features → ~65.4% accuracy</li>
+    <p>
+      For the baseline, I trained on 2005–2023 and evaluated on 2024. For the later models, I trained on
+      2005–2022 and compared predictions across 512 games in 2023 and 2024. Those comparisons helped me choose
+      which features to use.
+    </p>
+  </section>
+  <section>
+    <h2 id="model">Model Development</h2>
+    <p>
+      These are the results saved in my training notebook. A rerun with the saved settings gave different
+      scores for Model 3 and the tuned model.
+    </p>
+    <ul>
+      <li>
+        <strong>Model 1</strong> used over 50 input columns and recorded 59.8% accuracy in 2024.
+      </li>
+      <li>
+        <strong>Model 2</strong> used home and away differences and recorded 62.3% in 2023–2024.
+      </li>
+      <li>
+        <strong>Model 3</strong> narrowed the inputs to seven features and recorded 65.43% in 2023–2024.
+      </li>
     </ul>
-    <p class="text-gray-700 dark:text-gray-300 mt-2">
-      Final model parameters were optimized using <code>GridSearchCV</code>, yielding a CV ROC AUC of 0.67 and test accuracy of 65.5%.
+    <p>
+      I then used <code>GridSearchCV</code> to tune the seven-feature model. The notebook reports a
+      cross-validation ROC AUC of 0.67 and 62.5% accuracy on the 2023–2024 comparison.
     </p>
-  </div>
-
-  
-
-  <!-- github button -->
-<a href="https://github.com/lance-kluge/NFLGameML" target="_blank"
-   class="fixed bottom-8 right-8 px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 
-          text-white text-lg font-bold rounded-full shadow-lg hover:shadow-xl 
-          transition-all z-50">
-  View on GitHub
-</a>
-
-</section>
-
-
-
-
-    <!-- Footer Component -->
-    <Footer />
-  </body>
-</html>
+  </section>
+  <section>
+    <h2 id="evaluation">How I Tested the Model</h2>
+    <p>
+      The final cell of the{" "}
+      <a
+        href="https://github.com/lance-kluge/NFLGameML/blob/f90df25fb3e0912e3da249edd225d1790f9497cc/modelTraining.ipynb"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        training notebook
+      </a>{" "}
+      reports 65.625% for 2023–2024. During seasonal validation, I refit the model with the 2023 games
+      included. That meant it had already seen 256 of those 512 games, so I can’t use that score to estimate
+      how it would do in a new season.
+    </p>
+    <p>
+      I’d also change how I paired the home and away stats. Sorting the columns separately mixed up four
+      first-down stats, including first downs by penalty for one team and by passing for the other. I’d match
+      each stat by name and set aside a full season before choosing features or tuning the model.
+    </p>
+  </section>
+</Project>

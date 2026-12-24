@@ -1,0 +1,24 @@
+<svg viewBox="0 0 480 240" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path stroke="#9eb28e" stroke-width="1.5" d="M40 0H0v40" fill="none"/>
+    </pattern>
+  </defs>
+  <path fill="#cad9ae" d="M0 0h480v240H0z"/>
+  <path fill="url(#grid)" d="M0 0h480v240H0z"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m-10 188 90-58 40 18 40-66 80 42 80-60 40 65 40-29 90-29" stroke="#fff9e9" stroke-width="5"/>
+    <path d="M0 141 80 71l40 48 40-24 80 73 80-54 40 37 40-77 80-24" stroke="#28604c" stroke-width="5"/>
+    <g fill="#f4a844" stroke="#235343" stroke-width="4">
+      <circle cx="80" cy="71" r="8"/><circle cx="400" cy="74" r="8"/>
+    </g>
+    <g transform="translate(236 111)">
+      <path d="M-73 17C-94-100 87-89 70-4H30L16 31h-51Z" fill="#fbb546" stroke="#173e35" stroke-width="6"/>
+      <path d="M-71 12C-86-91 80-93 71-6H24L7 49h-27Z" fill="#ea8f2e"/>
+      <path d="M-71-6Q-43-46 46-39C11-83-61-65-71-6" fill="#ffcf73"/>
+      <path d="M30-4h46L60-17H31l-12 7Z" fill="#133f35"/>
+      <path d="m56 2 18 52-57-9L-7 23M18 16l67 4 6 38-20-3M13 35l75 4" stroke="#143d33" stroke-width="6"/>
+      <circle cx="-8" cy="15" r="10" fill="#fff9e3" stroke="#193e35" stroke-width="5"/>
+    </g>
+  </g>
+</svg>

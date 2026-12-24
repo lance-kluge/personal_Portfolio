@@ -1,0 +1,78 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.000
+My first NFL model predicted who would win,
+
+00:00:04.000 --> 00:00:06.760
+but for this project it was
+a natural progression
+
+00:00:06.760 --> 00:00:09.520
+to predict by how much.
+
+00:00:09.520 --> 00:00:12.900
+So I start with an Elo,
+like a team strength rating
+
+00:00:12.900 --> 00:00:15.650
+that updates after each game,
+
+00:00:15.650 --> 00:00:19.100
+and that helps me get Week 1 predictions,
+
+00:00:19.100 --> 00:00:22.200
+which my version one model did not.
+
+00:00:22.200 --> 00:00:24.650
+And once games are played that season,
+
+00:00:24.650 --> 00:00:27.200
+a GRU, or a gated recurrent unit,
+
+00:00:27.200 --> 00:00:30.850
+reads each team's completed games in order
+
+00:00:30.850 --> 00:00:35.760
+using stats like rushing yards,
+interceptions, and so on.
+
+00:00:35.760 --> 00:00:38.500
+And then we mask to skip the empty slots
+
+00:00:38.500 --> 00:00:41.000
+of games that haven't been played
+
+00:00:41.000 --> 00:00:43.680
+when we go to predict a match.
+
+00:00:43.680 --> 00:00:46.240
+And if Elo predicts a team by three,
+
+00:00:46.240 --> 00:00:48.400
+then the GRU could add two
+
+00:00:48.400 --> 00:00:52.280
+and it would say, okay, home team by five.
+
+00:00:52.280 --> 00:00:56.360
+And in my evaluation, the model was off
+
+00:00:56.360 --> 00:00:58.860
+by about 10.3 points
+
+00:00:58.860 --> 00:01:02.680
+compared to the 9.75 for Vegas.
+
+00:01:02.680 --> 00:01:05.800
+And we can see that our mean average error
+
+00:01:05.800 --> 00:01:10.480
+kind of started trending down
+after the first few weeks.
+
+00:01:10.480 --> 00:01:13.420
+So we're really learning
+from the season's games
+
+00:01:13.420 --> 00:01:15.240
+as the season progresses.

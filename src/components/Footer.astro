@@ -1,5 +1,36 @@
 ---
+import Icon from "./Icon.astro";
 ---
-<footer class="bg-gray-100 text-center p-6 mt-12 text-gray-500">
-  © 2025 Lance Kluge — Built with Astro
+
+<footer class="wrap">
+  <span>
+    © 2025 Lance Kluge <span class="credit">— Built with Astro</span>
+  </span>
+  <a href="#top">
+    Back to top <Icon name="next" rotation={-90} size={16} />
+  </a>
 </footer>
+<style>
+  footer,
+  a {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  footer {
+    justify-content: space-between;
+    padding: 1.7rem 0;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  a {
+    padding: 0.5rem 0;
+    font-weight: 650;
+  }
+  @media (max-width: 460px) {
+    .credit {
+      display: block;
+    }
+  }
+</style>

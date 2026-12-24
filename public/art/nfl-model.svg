@@ -1,0 +1,26 @@
+<svg viewBox="0 0 480 240" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="field" width="96" height="240" patternUnits="userSpaceOnUse">
+      <path fill="#afcdd5" d="M0 0h96v240H0z"/>
+      <path stroke="#d9e8df" stroke-width="5" d="M0 0v240"/>
+      <path stroke="#e6f0e6" stroke-width="14" stroke-dasharray="3 13" d="M0 46h96M0 194h96"/>
+    </pattern>
+    <path id="cross" d="m-9-9 18 18m0-18-18 18"/>
+  </defs>
+  <path fill="url(#field)" d="M0 0h480v240H0z"/>
+  <g fill="none" stroke="#3e7184" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#cross" x="63" y="148"/><use href="#cross" x="423" y="181"/><use href="#cross" x="114" y="60"/>
+    <circle cx="65" cy="82" r="11"/><circle cx="353" cy="165" r="11"/>
+    <path stroke-dasharray="7 10" d="M353 138q-7-52 67-74M108 171q8-49 42-58"/>
+    <path d="m404 56 20 7-10 18"/>
+  </g>
+  <ellipse cx="237" cy="206" rx="85" ry="8" fill="#41677745"/>
+  <g transform="translate(237 117) rotate(-26)">
+    <path fill="#763624" d="M-118 0c0-15 54-67 118-67S118-15 118 0 64 67 0 67-118 15-118 0"/>
+    <path fill="#a94c2b" d="M-118 0c0-15 54-67 118-67S118-15 118 0Q63 44 0 44T-118 0"/>
+    <path fill="#ca7145" d="M-118 0c0-15 54-67 118-67S118-15 118 0Q63-29 0-29T-118 0"/>
+    <path fill="none" stroke="#fff2ce" stroke-width="14" d="M-76-44Q-52 0-76 44M76-44Q52 0 76 44"/>
+    <path d="M-116 0Q0-58 116 0" stroke="#693521" stroke-width="3" fill="none"/>
+    <path d="M-40-25Q0-32 40-25M-30-37l2 19m12-21 1 19M0-39v18m16-18-1 19m15-17-2 19" stroke-linecap="round" stroke="#fff4dc" stroke-width="6" fill="none"/>
+  </g>
+</svg>

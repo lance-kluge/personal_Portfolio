@@ -1,36 +1,56 @@
 ---
-import Header from '../components/Header.astro'
-import Footer from '../components/Footer.astro'
-import "../styles/global.css";
+import Site from "../layouts/Site.astro";
+import Icon from "../components/Icon.astro";
+const pdf = import.meta.env.BASE_URL + "/Resume_LK.pdf";
 ---
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <title>Lance Kluge's Portfolio</title>
-  </head>
-<Header />
 
-<section id="resume" class="py-20 flex justify-center bg-gray-100 dark:bg-gray-900">
-  <div class="max-w-5xl w-full bg-white dark:bg-gray-800 rounded-xl shadow-lg p-10 text-center space-y-6">
-    
-    <h2 class="text-3xl font-bold text-gray-900 dark:text-white">My Resume</h2>
-    
-    <iframe
-  src="/personal_Portfolio/Resume_LK.pdf"
-  class="w-full rounded-lg shadow-md border border-gray-300 dark:border-gray-700"
-  style="height: calc(100vh - 64px - 64px);"
-></iframe>
-
-    <a 
-      href="/personal_Portfolio/Resume_LK.pdf" 
-      target="_blank" 
-      class="inline-block mt-4 px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white font-semibold rounded-lg shadow-md hover:shadow-lg transition-all"
-    >
-      Download Resume
-    </a>
-
-  </div>
-</section>
-
-<Footer />
-</html>
+<Site title="Resume | Lance Kluge" description="View or download Lance Kluge’s resume.">
+  <section id="resume" class="wrap">
+    <div>
+      <h1>My Resume</h1>
+      <div class="actions">
+        <a class="button" href={pdf} download>
+          Download Resume <Icon name="next" rotation={90} />
+        </a>
+        <a class="open" href={pdf} target="_blank" rel="noopener noreferrer">
+          Open PDF in a new tab <Icon name="external" size={17} />
+        </a>
+      </div>
+    </div>
+    <iframe src={pdf} title="Lance Kluge’s resume"></iframe>
+  </section>
+</Site>
+<style>
+  section {
+    padding: 2.25rem 0;
+  }
+  div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+  }
+  .actions {
+    gap: 0.75rem 1.5rem;
+  }
+  .open {
+    display: inline-flex;
+    gap: 0.35rem;
+    align-items: center;
+    min-height: 2.75rem;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  h1 {
+    font-size: clamp(2.25rem, 5vw, 3rem);
+  }
+  iframe {
+    display: block;
+    width: 100%;
+    height: 80vh;
+    margin: 1.5rem 0;
+    border-radius: 0.8rem;
+    border: 1px solid var(--line);
+  }
+</style>

@@ -1,0 +1,55 @@
+---
+import Project from "../../layouts/Project.astro";
+---
+
+<Project
+  title="Pool"
+  tools="TypeScript · React Native · Supabase · PostgreSQL"
+  summary="Our small startup team is developing a youth sports carpool app. I interviewed parents and built two ways to change drivers. Asking for a replacement keeps the ride covered until a guardian approves the switch. Withdrawing clears coverage immediately."
+  shortcut={{ id: "coverage", label: "See how driver changes work" }}
+  sections={{ overview: "Overview", contributions: "My contributions", coverage: "Changing drivers" }}
+>
+  <section id="overview">
+    <h2>Overview</h2>
+    <p>
+      Say you’ve offered to drive to soccer practice on Thursday, but a meeting gets added to your calendar.
+      You’d prefer someone else to drive, and you can still make the trip if nobody takes it. How do you ask
+      for help without leaving a family wondering whether they have a ride?
+    </p>
+    <p>
+      Pool is a mobile app we’re developing to help families answer questions like this. One of the decisions
+      I worked on was how to handle a change of driver after a ride is already covered.
+    </p>
+  </section>
+  <section id="contributions">
+    <h2>My contributions</h2>
+    <p>
+      I’ve written much of the code for Pool and helped make product decisions on our team. I interviewed
+      parents about how they organize carpools and used their feedback to shape the app. We’re building the
+      mobile app with React Native and TypeScript and using Supabase with PostgreSQL for the backend.
+    </p>
+  </section>
+  <section id="coverage">
+    <h2>Changing drivers</h2>
+    <p>
+      I implemented two ways for a driver to change their commitment. The difference comes down to who is
+      responsible for the ride while the family finds a replacement.
+    </p>
+    <div class="columns">
+      <div>
+        <h3>Request a replacement</h3>
+        <p>
+          The original driver stays assigned, even if someone else offers to drive. The assignment changes
+          only when the guardian approves the new driver.
+        </p>
+      </div>
+      <div>
+        <h3>Withdraw from the ride</h3>
+        <p>
+          If the driver can’t make the trip at all, withdrawing clears the assignment immediately. The ride is
+          now uncovered.
+        </p>
+      </div>
+    </div>
+  </section>
+</Project>

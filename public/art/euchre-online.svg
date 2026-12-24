@@ -1,0 +1,37 @@
+<svg viewBox="0 0 480 240" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="felt" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path fill="#1f5245" d="M0 0h36v36H0z"/>
+      <path fill="none" stroke="#285c4e" d="M18 0 36 18 18 36 0 18z"/><circle cx="18" cy="18" r="1.4" fill="#477262"/>
+    </pattern>
+    <g id="card">
+      <rect x="-54" y="-76" width="116" height="160" rx="10" fill="#122e29" opacity=".38"/>
+      <rect x="-58" y="-80" width="116" height="160" rx="10" fill="#fffae9" stroke="#d6cbb5" stroke-width="1.5"/>
+    </g>
+    <path id="heart" d="M0 27C-76-27-15-44 0-19 15-44 76-27 0 27"/>
+    <path id="spade" d="M0-33C-68 15-18 34-4 13q-2 13-10 18h28Q6 26 4 13C18 34 68 15 0-33"/>
+    <path id="diamond" d="M0-32 24 0 0 32-24 0Z"/>
+    <path id="star" fill="#f8c76c" d="M0-17Q1-2 13 0 1 2 0 17-2 2-13 0-2-2 0-17"/>
+  </defs>
+  <path fill="url(#felt)" d="M0 0h480v240H0z"/>
+  <use href="#star" x="77" y="73"/><use href="#star" transform="translate(103 48) scale(.55)"/>
+  <use href="#star" x="407" y="155"/><use href="#star" transform="translate(381 178) scale(.65)"/>
+  <g font-family="Georgia, serif" font-weight="bold" font-size="27">
+    <g transform="translate(165 132) rotate(-24)" fill="#ce4934">
+      <use href="#card"/><text x="-49" y="-51">K</text>
+      <use href="#diamond" transform="translate(-39 -36) scale(.27)"/><use href="#diamond"/>
+    </g>
+    <g transform="translate(235 111) rotate(-5)" fill="#153a34">
+      <use href="#card"/><text x="-49" y="-51">A</text>
+      <use href="#spade" transform="translate(-39 -36) scale(.27)"/><use href="#spade"/>
+    </g>
+    <g transform="translate(307 126) rotate(17)" fill="#ce4934">
+      <use href="#card"/><text x="-46" y="-51">J</text>
+      <use href="#heart" transform="translate(-40 -36) scale(.27)"/>
+      <use href="#heart"/>
+      <g transform="rotate(180)">
+        <text x="-46" y="-51">J</text><use href="#heart" transform="translate(-40 -36) scale(.27)"/>
+      </g>
+    </g>
+  </g>
+</svg>
