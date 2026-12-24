@@ -6,24 +6,31 @@ const base = import.meta.env.BASE_URL;
 const github = "https://github.com/lance-kluge";
 const connections = [
   { name: "GitHub", icon: "github", href: github },
-  { name: "LinkedIn", icon: "linkedin", href: "http://www.linkedin.com/in/lance-kluge" },
+  { name: "LinkedIn", icon: "linkedin", href: "https://www.linkedin.com/in/lance-kluge" },
   { name: "Email", icon: "mail", href: "mailto:lance.kluge@gmail.com" },
 ] as const;
 ---
 
 <Site
   title="Lance Kluge's Portfolio"
-  description="Lance Kluge is a Computer Science senior at CU Boulder and former Palantir Full Stack Developer Intern, seeking new grad software engineering roles, preferably in the Denver area."
+  description="Lance Kluge is a Computer Science senior at CU Boulder and former Palantir Full Stack Developer Intern, graduating Spring 2027 and seeking full-time software engineering and forward deployed engineering roles, preferably in the Denver area."
 >
   <section class="intro">
     <div class="wrap">
-      <div>
+      <div class="intro-copy">
         <h1>
           <span>Hi, I'm</span> Lance Kluge<span class="dot">.</span>
         </h1>
         <p>
-          Computer Science senior at <strong>CU Boulder</strong>.<br /> Former Full Stack Developer Intern at{" "}
-          <strong>Palantir</strong>.
+          Computer Science senior at <strong>CU Boulder</strong>, graduating <strong>Spring 2027</strong>.
+        </p>
+        <p>
+          As a Full Stack Developer Intern at <strong>Palantir</strong>, I built a <strong>TypeScript</strong>
+          package and contributed to a <strong>Java</strong> backend.
+        </p>
+        <p>
+          I’m looking for full-time new grad roles in <strong>software engineering</strong> and
+          <strong>forward deployed engineering (FDE)</strong>.
         </p>
         <div class="actions">
           <a class="button" href="#projects">
@@ -99,9 +106,9 @@ const connections = [
       </p>
       <p>
         My projects have given me experience in software development and machine learning. I built an NFL game
-        prediction model using Python, Pandas, and XGBoost that achieved 65.5% accuracy on unseen seasons.
-        Another project, Euchre Online, is a playable Java card game built for fun, with configurable setup,
-        AI strategies that respond to the score, and extensive unit tests.
+        prediction model using Python, Pandas, and XGBoost to compare teams’ pregame statistics. Another
+        project, Euchre Online, is a playable Java card game built for fun, with configurable setup, AI
+        strategies that respond to the score, and extensive unit tests.
       </p>
       <p>
         Outside of work and school, I enjoy football, soccer, and volleyball. Playing team sports has shaped
@@ -132,7 +139,7 @@ const connections = [
   }
   .intro .wrap {
     min-height: clamp(32rem, 43vw, 41rem);
-    padding-block: 4.2rem 10rem;
+    padding-block: 3.25rem 8.5rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -159,9 +166,15 @@ const connections = [
   .dot {
     color: var(--gold);
   }
+  .intro-copy {
+    width: 54%;
+  }
+  .intro p + p {
+    margin-top: 0.65rem;
+  }
   .intro p {
     margin-top: 1.3rem;
-    font-size: clamp(1.02rem, 1.6vw, 1.35rem);
+    font-size: clamp(1rem, 1.46vw, 1.22rem);
     letter-spacing: -0.023em;
     line-height: 1.55;
   }
@@ -174,7 +187,7 @@ const connections = [
     align-items: center;
   }
   .actions {
-    margin-top: 2rem;
+    margin-top: 1.6rem;
     gap: 1.25rem;
   }
   .actions a {
@@ -244,9 +257,9 @@ const connections = [
   }
   .stars {
     position: absolute;
-    width: 11%;
-    left: 54%;
-    top: 23%;
+    width: 10%;
+    left: 54.5%;
+    top: 17%;
     color: var(--gold);
   }
   .block-section {
@@ -373,7 +386,7 @@ const connections = [
     }
     .stars {
       top: 16%;
-      left: 54%;
+      left: 54.5%;
     }
   }
   @media (max-width: 920px) {
@@ -407,6 +420,9 @@ const connections = [
     }
   }
   @media (max-width: 760px) {
+    .intro-copy {
+      width: 100%;
+    }
     .intro {
       background-size: auto 15rem;
       background-position: 62% bottom;
@@ -444,7 +460,7 @@ const connections = [
     .moon {
       width: 12%;
       top: auto;
-      bottom: 32%;
+      bottom: 28%;
       right: 1%;
     }
     .stars {
@@ -464,6 +480,15 @@ const connections = [
     }
     .block-section {
       padding-block: 2.7rem;
+    }
+  }
+  @media (max-width: 359px) {
+    .actions {
+      gap: 0.7rem;
+    }
+    .button {
+      gap: 0.5rem;
+      padding-inline: 0.7rem;
     }
   }
   @media (max-width: 680px) {

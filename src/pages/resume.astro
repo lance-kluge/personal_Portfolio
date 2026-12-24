@@ -8,14 +8,16 @@ const pdf = import.meta.env.BASE_URL + "/Resume_LK.pdf";
   <section id="resume" class="wrap">
     <div>
       <h1>My Resume</h1>
-      <a class="button" href={pdf} download>
-        Download Resume <Icon name="next" rotation={90} />
-      </a>
+      <div class="actions">
+        <a class="button" href={pdf} download>
+          Download Resume <Icon name="next" rotation={90} />
+        </a>
+        <a class="open" href={pdf} target="_blank" rel="noopener noreferrer">
+          Open PDF in a new tab <Icon name="external" size={17} />
+        </a>
+      </div>
     </div>
     <iframe src={pdf} title="Lance Kluge’s resume"></iframe>
-    <a class="underline" href={pdf} target="_blank" rel="noopener noreferrer">
-      Open PDF in a new tab
-    </a>
   </section>
 </Site>
 <style>
@@ -28,6 +30,17 @@ const pdf = import.meta.env.BASE_URL + "/Resume_LK.pdf";
     justify-content: space-between;
     gap: 1.25rem;
     flex-wrap: wrap;
+  }
+  .actions {
+    gap: 0.75rem 1.5rem;
+  }
+  .open {
+    display: inline-flex;
+    gap: 0.35rem;
+    align-items: center;
+    min-height: 2.75rem;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
   h1 {
     font-size: clamp(2.25rem, 5vw, 3rem);

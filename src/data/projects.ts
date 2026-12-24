@@ -3,19 +3,19 @@ export const projects = [
     slug: "pool",
     name: "Pool",
     summary:
-      "A youth sports carpool app in development with a small startup team. I work on the mobile app and help shape how families coordinate rides to practices and games.",
+      "I’m building a youth sports carpool app with a small startup team using React Native and TypeScript. I interviewed parents and built separate flows to request a replacement driver or withdraw from a ride.",
   },
   {
     slug: "euchre-online",
     name: "Euchre Online",
     summary:
-      "A Java Euchre game built for fun, featuring a local web interface, configurable game setup, AI strategies that respond to the score, and extensive unit tests.",
+      "A Java card game I built with a teammate for fun, with a local web interface and configurable game setup. I wrote score-aware AI strategies and unit tests for them.",
   },
   {
     slug: "nfl-model",
     name: "NFL Game Predictive Model",
     summary:
-      "A predictive analytics model built with XGBoost, Pandas, and scikit-learn to forecast NFL game outcomes from pre-game team statistics, achieving 65.5% accuracy on unseen seasons.",
+      "I used XGBoost, Pandas, and scikit-learn to predict NFL winners from pregame team statistics. I compared models using individual team averages and the differences between opponents.",
   },
   {
     slug: "ski-resort",
@@ -27,7 +27,7 @@ export const projects = [
     slug: "f1-performance-intelligence",
     name: "F1 Performance Intelligence",
     summary:
-      "A Python and Streamlit platform for Formula 1 analysis, with synchronized lap telemetry, tire degradation modeling, and Monte Carlo pit strategy simulations backed by a reusable local data pipeline.",
+      "I built a Python and Streamlit platform for Formula 1 analysis with synchronized lap telemetry, tire degradation modeling, and Monte Carlo pit strategy simulations backed by a reusable local data pipeline.",
   },
   {
     slug: "nfl-model-v2",

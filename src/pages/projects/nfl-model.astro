@@ -4,14 +4,16 @@ import Project from "../../layouts/Project.astro";
 
 <Project
   title="NFL Game Predictive Model"
-  summary="A machine learning model that forecasts NFL game outcomes using pre-game team statistics."
+  summary="I built a model to predict NFL winners using each team’s performance before kickoff. I turned game logs into rolling averages and compared seven differences between opponents."
   tools="Python · XGBoost · Pandas · scikit-learn"
   repository="https://github.com/lance-kluge/NFLGameML"
+  shortcut={{ id: "evaluation", label: "Read the evaluation notes" }}
   sections={{
     overview: "Overview",
     stats: "Rolling stats",
     training: "Training vs testing data",
     model: "Model development",
+    evaluation: "Evaluation notes",
   }}
 >
   <section>
@@ -19,7 +21,7 @@ import Project from "../../layouts/Project.astro";
     <p>
       This is a machine learning model built using <strong>XGBoost</strong>, <strong>Pandas</strong>, and{" "}
       <strong>scikit-learn</strong> in Python Jupyter Notebooks. It predicts NFL game winners based on
-      pre-game team statistics with a final accuracy of ~65.5% on unseen seasons.
+      pre-game team statistics. I skipped Week 1 because neither team had played a game that season.
     </p>
     <p>
       Data is sourced from{" "}
@@ -53,29 +55,56 @@ import Project from "../../layouts/Project.astro";
   <section>
     <h2 id="training">Training vs Testing Data</h2>
     <p>
-      The model was trained on seasons 2005–2022 and tested on 2023–2024 seasons to ensure it predicts games
-      it has never seen. The 2005 cutoff was chosen because the game of football does change over time. This
-      past decade or two has started to let passing attacks shine when compared to (relatively) more run
-      focused offenses. The 2005 cutoff was chosen fairly arbitrarily but that was when the oldest QBs still
-      in the league were drafted Aaron Rodgers so it felt fair.
+      I started with the 2005 season because the game has changed over time, especially the shift toward
+      passing. I chose that cutoff as a rough guide based on when veteran quarterbacks like Aaron Rodgers
+      entered the league.
+    </p>
+    <p>
+      For the baseline, I trained on 2005–2023 and evaluated on 2024. For the later models, I trained on
+      2005–2022 and compared predictions across 512 games in 2023 and 2024. I used those comparisons to choose
+      features, so the scores describe model development.
     </p>
   </section>
   <section>
     <h2 id="model">Model Development</h2>
+    <p>The training notebook records the following results for each experiment.</p>
     <ul>
       <li>
-        <strong>Model 1:</strong> ~59% accuracy (baseline using 50+ columns)
+        <strong>Model 1</strong> used over 50 input columns and recorded 59.8% accuracy in 2024.
       </li>
       <li>
-        <strong>Model 2:</strong> ~62% accuracy (using difference columns for home vs away)
+        <strong>Model 2</strong> used home and away differences and recorded 62.3% in 2023–2024.
       </li>
       <li>
-        <strong>Model 3:</strong> Selected 7 key features → ~65.4% accuracy
+        <strong>Model 3</strong> narrowed the inputs to seven features and recorded 65.43% in 2023–2024.
       </li>
     </ul>
     <p>
-      Final model parameters were optimized using <code>GridSearchCV</code>, yielding a CV ROC AUC of 0.67 and
-      test accuracy of 65.5%.
+      I then used <code>GridSearchCV</code> to tune the seven-feature model. The notebook reports a
+      cross-validation ROC AUC of 0.67 and 62.5% accuracy on the 2023–2024 comparison.
+    </p>
+  </section>
+  <section>
+    <h2 id="evaluation">Evaluation notes</h2>
+    <p>
+      The final cell of the{" "}
+      <a
+        href="https://github.com/lance-kluge/NFLGameML/blob/f90df25fb3e0912e3da249edd225d1790f9497cc/modelTraining.ipynb"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        training notebook
+      </a>{" "}
+      reports 65.625%. The seasonal validation loop refits the same model, and its last training set includes
+      2023. The final cell then scores both 2023 and 2024 again. That puts 256 of the 512 evaluation games in
+      the training data, so the figure overstates what this test can tell us about new seasons.
+    </p>
+    <p>
+      The notebook also pairs four first-down columns incorrectly when sorting home and away statistics. For
+      example, one feature compares the home team’s first downs by penalty with the away team’s first downs by
+      passing. Rerunning the recorded settings gave different results for Model 3 and the grid-search model.
+      To measure performance on future games, I’d pair statistics by name, freeze the feature set and model,
+      and evaluate on a season I hadn’t used during development.
     </p>
   </section>
 </Project>
