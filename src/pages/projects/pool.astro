@@ -5,51 +5,75 @@ import Project from "../../layouts/Project.astro";
 <Project
   title="Pool"
   tools="TypeScript · React Native · Supabase · PostgreSQL"
-  summary="Our small startup team is developing a youth sports carpool app. I interviewed parents and built two ways to change drivers. Asking for a replacement keeps the ride covered until a guardian approves the switch. Withdrawing clears coverage immediately."
-  shortcut={{ id: "coverage", label: "See how driver changes work" }}
-  sections={{ overview: "Overview", contributions: "My contributions", coverage: "Changing drivers" }}
+  summary="Pool helps families organize carpools for youth sports. I’ve built most of the app, from the shared practice schedule to the database rules for ride approvals. I also help set product priorities for our small team."
+  shortcut={{ id: "contributions", label: "See what I built" }}
+  sections={{
+    contributions: "What I built",
+    overview: "Talking with parents",
+    coverage: "When plans change",
+  }}
 >
-  <section id="overview">
-    <h2>Overview</h2>
-    <p>
-      Say you’ve offered to drive to soccer practice on Thursday, but a meeting gets added to your calendar.
-      You’d prefer someone else to drive, and you can still make the trip if nobody takes it. How do you ask
-      for help without leaving a family wondering whether they have a ride?
-    </p>
-    <p>
-      Pool is a mobile app we’re developing to help families answer questions like this. One of the decisions
-      I worked on was how to handle a change of driver after a ride is already covered.
-    </p>
-  </section>
   <section id="contributions">
-    <h2>My contributions</h2>
+    <h2>What I built</h2>
     <p>
-      I’ve written much of the code for Pool and helped make product decisions on our team. I interviewed
-      parents about how they organize carpools and used their feedback to shape the app. We’re building the
-      mobile app with React Native and TypeScript and using Supabase with PostgreSQL for the backend.
-    </p>
-  </section>
-  <section id="coverage">
-    <h2>Changing drivers</h2>
-    <p>
-      I implemented two ways for a driver to change their commitment. The difference comes down to who is
-      responsible for the ride while the family finds a replacement.
+      I led the move to a single React Native app for iOS and the web, written in TypeScript.
+      On the backend, I set up sign-in with Supabase Auth and designed the PostgreSQL tables
+      that connect families, drivers and rides.
     </p>
     <div class="columns">
       <div>
-        <h3>Request a replacement</h3>
+        <h3>Practice schedules</h3>
         <p>
-          The original driver stays assigned, even if someone else offers to drive. The assignment changes
-          only when the guardian approves the new driver.
+          I built a schedule importer so parents can turn a team calendar into rides. They can
+          also set up weekly trips, skip dates and plan the ride home separately.
         </p>
       </div>
       <div>
-        <h3>Withdraw from the ride</h3>
+        <h3>Families and circles</h3>
         <p>
-          If the driver can’t make the trip at all, withdrawing clears the assignment immediately. The ride is
-          now uncovered.
+          I built invitations so families can form carpool groups we call circles. My database
+          rules let the group plan together but reserve driver approval for each child’s guardians.
+        </p>
+      </div>
+      <div>
+        <h3>Ride coordination</h3>
+        <p>
+          Drivers can offer a ride, confirm they have enough seats and report pickups and
+          arrivals. I made arrival and handoff separate steps so a guardian can confirm
+          they’ve met their child.
+        </p>
+      </div>
+      <div>
+        <h3>Notifications</h3>
+        <p>
+          I grouped updates by ride in an inbox so parents can see which trips still need a
+          response. I also added opt-in push reminders before a ride.
         </p>
       </div>
     </div>
+  </section>
+  <section id="overview">
+    <h2>Talking with parents</h2>
+    <p>
+      Our team interviewed about 40 people in all. When I asked parents how they got their kids
+      to practice, I kept hearing how hard it was to stay organized and keep track of who was
+      driving, especially when practice times changed.
+    </p>
+    <p>
+      That feedback helped me decide what to prioritize with the team. Parents need to know
+      <strong>which trips still need a driver.</strong> We track each direction separately,
+      so it’s easy to see when the ride to practice is covered but the ride home is still open.
+    </p>
+  </section>
+  <section id="coverage">
+    <h2>When plans change</h2>
+    <p>
+      Say a meeting comes up before practice. You’d prefer someone else to drive, but you can
+      still make it if nobody steps in. I built the swap request so you stay assigned until a
+      replacement accepts and the guardians approve the switch.
+    </p>
+    <p>
+      If you can’t make it at all, withdrawing immediately marks the ride as needing a driver.
+    </p>
   </section>
 </Project>
