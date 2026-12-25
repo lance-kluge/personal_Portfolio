@@ -5,18 +5,18 @@ import Project from "../../layouts/Project.astro";
 <Project
   title="Pool"
   tools="TypeScript · React Native · Supabase · PostgreSQL"
-  summary="Pool helps families organize carpools for youth sports. I’ve built most of the app, from the shared practice schedule to the database rules for ride approvals. I also help set product priorities for our small team."
-  shortcut={{ id: "contributions", label: "See what I built" }}
+  summary="I’m part of a small team building Pool to help families organize carpools for youth sports. I work on the shared schedule and the database rules behind each ride. I also interview parents and help our team decide what to build next."
+  shortcut={{ id: "contributions", label: "See my contributions" }}
   sections={{
-    contributions: "What I built",
+    contributions: "My contributions",
     overview: "Talking with parents",
     coverage: "When plans change",
   }}
 >
   <section id="contributions">
-    <h2>What I built</h2>
+    <h2>My contributions</h2>
     <p>
-      I led the move to a single React Native app for iOS and the web, written in TypeScript.
+      I helped move Pool to a shared React Native codebase for iOS and the web, written in TypeScript.
       On the backend, I set up sign-in with Supabase Auth and designed the PostgreSQL tables
       that connect families, drivers and rides.
     </p>
@@ -31,15 +31,16 @@ import Project from "../../layouts/Project.astro";
       <div>
         <h3>Families and circles</h3>
         <p>
-          I built invitations so families can form carpool groups we call circles. My database
-          rules let the group plan together but reserve driver approval for each child’s guardians.
+          Families can invite each other into carpool groups we call circles. I wrote the
+          database rules that let families plan together while keeping driver approvals
+          with each child’s guardians.
         </p>
       </div>
       <div>
         <h3>Ride coordination</h3>
         <p>
           Drivers can offer a ride, confirm they have enough seats and report pickups and
-          arrivals. I made arrival and handoff separate steps so a guardian can confirm
+          arrivals. We made arrival and handoff separate steps so a guardian can confirm
           they’ve met their child.
         </p>
       </div>
@@ -60,7 +61,7 @@ import Project from "../../layouts/Project.astro";
       driving, especially when practice times changed.
     </p>
     <p>
-      That feedback helped me decide what to prioritize with the team. Parents need to know
+      I shared what I heard with the team, and we made it a priority to show parents
       <strong>which trips still need a driver.</strong> We track each direction separately,
       so it’s easy to see when the ride to practice is covered but the ride home is still open.
     </p>
@@ -69,7 +70,7 @@ import Project from "../../layouts/Project.astro";
     <h2>When plans change</h2>
     <p>
       Say a meeting comes up before practice. You’d prefer someone else to drive, but you can
-      still make it if nobody steps in. I built the swap request so you stay assigned until a
+      still make it if nobody steps in. When you ask to swap, you stay assigned until a
       replacement accepts and the guardians approve the switch.
     </p>
     <p>
